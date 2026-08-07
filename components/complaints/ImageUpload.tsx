@@ -10,6 +10,17 @@ interface ImageUploadProps {
   validation: ValidationResult | null;
 }
 
+const ValidationCheckItem = ({ passed, label }: { passed: boolean; label: string }) => (
+  <div className="flex items-center gap-2">
+    {passed ? (
+      <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" />
+    ) : (
+      <XCircle className="w-4 h-4 text-red-500 flex-shrink-0" />
+    )}
+    <span className={`text-xs ${passed ? 'text-green-700' : 'text-red-700'}`}>{label}</span>
+  </div>
+);
+
 export function ImageUpload({ onImageSelect, selectedFile, validation }: ImageUploadProps) {
   const [preview, setPreview] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -63,17 +74,6 @@ export function ImageUpload({ onImageSelect, selectedFile, validation }: ImageUp
       fileInputRef.current.value = '';
     }
   };
-
-  const ValidationCheckItem = ({ passed, label }: { passed: boolean; label: string }) => (
-    <div className="flex items-center gap-2">
-      {passed ? (
-        <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" />
-      ) : (
-        <XCircle className="w-4 h-4 text-red-500 flex-shrink-0" />
-      )}
-      <span className={`text-xs ${passed ? 'text-green-700' : 'text-red-700'}`}>{label}</span>
-    </div>
-  );
 
   if (preview && validation?.passed) {
     return (

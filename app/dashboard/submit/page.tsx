@@ -435,7 +435,7 @@ export default function SubmitPage() {
                   }}
                   className="w-full py-3 px-4 bg-white/5 hover:bg-white/10 text-white/50 hover:text-white text-sm font-medium rounded-xl border border-white/10 transition-all"
                 >
-                  It's different — file anyway
+                  It&apos;s different — file anyway
                 </button>
               </div>
             </div>
