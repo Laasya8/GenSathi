@@ -172,7 +172,7 @@ export default function SubmitPage() {
       setToast({
         type: 'error',
         title: 'Submission Failed',
-        message: 'Please try again',
+        message: error instanceof Error ? error.message : 'Please try again',
       });
       setSubmitting(false);
     }

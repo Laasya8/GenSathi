@@ -14,8 +14,22 @@ export async function POST(request: NextRequest) {
     const file = formData.get('file') as File;
     const complaintId = formData.get('complaintId') as string;
 
-    if (!file) {
-      return NextResponse.json({ error: 'No file provided' }, { status: 400 });
+    // Validate Cloudinary environment variables
+    const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+    const apiKey = process.env.CLOUDINARY_API_KEY;
+    const apiSecret = process.env.CLOUDINARY_API_SECRET;
+
+    if (!cloudName || !apiKey || !apiSecret) {
+      const missing = [];
+      if (!cloudName) missing.push('NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME');
+      if (!apiKey) missing.push('CLOUDINARY_API_KEY');
+      if (!apiSecret) missing.push('CLOUDINARY_API_SECRET');
+
+      console.error('Missing Cloudinary env vars:', missing.join(', '));
+      return NextResponse.json(
+        { error: `Server misconfiguration: Missing environment variables (${missing.join(', ')}) on Vercel.` },
+        { status: 500 }
+      );
     }
 
     // Convert File to base64
@@ -40,7 +54,7 @@ export async function POST(request: NextRequest) {
   } catch (error: any) {
     console.error('Upload error:', error);
     return NextResponse.json(
-      { error: error.message || 'Upload failed' },
+      { error: error.message || 'Upload failed', details: error.http_code || error },
       { status: 500 }
     );
   }
